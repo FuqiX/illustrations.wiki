@@ -1,12 +1,10 @@
 # Recipe 1.3: How to deploy the service internally
 
-Recipe on how to deploy each service identified in R1.1 locally. Just give one example for now, eg OLS; can add a skeleton for others if needed, with links to their documentation
+Recipe on how to deploy each service identified in R1.1 locally. Just give one example for now, eg OLS; can add a skeleton for others if needed, with links to their documentation (TODO:delete)
 
 TODO:__TOC__
 
 ## Main Objectives:
-
-## Graphical Overview of the FAIRification Recipe Objectives:
 
 ## Authors (please add your name):
 |Name|Institute|ORCID|Contributions|
@@ -21,7 +19,7 @@ TODO:__TOC__
 Target audience: 
 Bioinformaticians. Background knowledge required for the recipes. (bash, ontology, etc.) (Eva)
 
-Ontology lookup service, OLS, is a repository for biomedical ontologies It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the Open Biological and Biomedical Ontology (OBO) Foundry guidelines and connected with other ontology services. It provides both web interface and API to search and browser ontologies. TODO: add reference
+Ontology lookup service, OLS, is a repository for biomedical ontologies It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the Open Biological and Biomedical Ontology (OBO) Foundry guidelines and connected with other ontology services. It provides both web interface and API to search and browser ontologies. TODO: add reference and links
 
 ## Step by step guide:
 
@@ -55,15 +53,58 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 3. Import ontologies
 
-OLS supports loading ontologies in both `.obo` and `.owl` formats. The ontologies can be loaded by adding ontology metadata to the configuration file `ols-config.yaml`. For public ontologies, the ontology can be added either by adding the ontology URL to the ontology, e.g. `ontology_purl: http://purl.obolibrary.org/obo/duo.owl` Or manually adding all mandatory metadata to the configuration file (see `ols-config.yaml` for an example).  Local ontologies can be added by setting `ontology_purl: file:///opt/ols/<filename>.owl`
+Ontologies in both `.obo` and `.owl` formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`. 
 
-The required files include 
+(TODO: how to get config from obo foundry. Can't load)
+For public ontologies, the ontology can be added either by adding the ontology URL to the ontology, TODO (TEST e.g. `ontology_purl: http://purl.obolibrary.org/obo/duo.owl` Or manually adding all mandatory metadata to the configuration file (see `ols-config.yaml` for an example). TODO: how to generate ) The EBI OLS includes all ontologies in the OBO foundry, as well as other ontologies. For those included in the public OLS, the ontology metadata can be directly downloaded. 
+
+```sh
+# e.g. Download ontology metadata of EFO and AERO from the public OLS.
+wget -O ols-config.yaml https://www.ebi.ac.uk/ols/api/ols-config\?ids\=aero,efo
+```
+To add a local ontology to the service, first copy the ontology file to the current directory, the `ontology_purl: file:///opt/ols/<filename>.owl`
+
+(TODO might not be necessary)
+The mandatory ontology metadata includes id, uri, ontology_purl. Other fields, for example, title, preferredPrefix, definition_property, synonym_property, hierarchical_property, reasoner, oboSlims are also re
+
+TODO: add reference
+|Fields|Description|
+|--|--|
+|id|Short unique id for the ontology|
+|uri|The ontology URL|
+|ontology_purl|URL to get the ontology from|
+
+Below is an example configuration loading EFO into OLS
 
 ```
-# Example1: importing ontology using URL
-echo ontology_purl: http://purl.obolibrary.org/obo/mondo.owl  >> ols-config.yaml
+## EFO
+# * are required fields
+
+id: efo // short unique id for the ontology *
+preferredPrefix: EFO // preferred display name for the ontology
+title: Experimental Factor Ontology // Short title of the ontology
+uri: http://www.ebi.ac.uk/efo // The ontology URI * description: "The Experimental Factor Ontology (EFO) provides a…​" // Full ontology description
+ontology_purl: http://www.ebi.ac.uk/efo/efo.owl // URL to get the ontology from *
+homepage: http://www.ebi.ac.uk/efo // homepage of the ontology
+mailing_list: efo-users@lists.sourceforge.net // assocaited mailing list
+definition_property: // predicates that are used for term definitions
+ — http://www.ebi.ac.uk/efo/definition
+synonym_property: // prediates used for synonyms
+ — http://www.ebi.ac.uk/efo/alternative_term
+hierarchical_property: // predicates that are hierarchical (like part of) will be included in default tree view
+ — http://purl.obolibrary.org/obo/BFO_0000050
+ — http://purl.obolibrary.org/obo/RO_0002202
+hidden_property: // any predicates that should be ignored when indexing
+ — http://www.ebi.ac.uk/efo/has_flag
+base_uri: // base URIs for local terms
+ — http://www.ebi.ac.uk/efo/EFO_
+reasoner: OWL2 // can be one of OWL2, EL, NONE - deafult is EL
+oboSlims: false // contains OBO style slim annotations
 ```
 4. Rebuild the container to update the data
+```sh
+sudo docker build -t ols .
+```
 
 ## Troubleshooting
 Building process runs out of memory wit the following message:
@@ -74,21 +115,16 @@ to:
 ENV JAVA_OPTS "-Xmx2g -Xms
 2g"
 
+## Summary (TODO)
+The local OLS supports :
+- API for retrieving/submitting/updating/querying data.
+```sh
+#e.g. Retrieving all loaded ontologies
+curl -L 'localhost:8080/api/ontologies' -i
+```
+- Linking to an ontology/ Linking to an ontology term  (TODO not working)
+- UI (search/biosolr) (TODO not working)
+- Checking for updates in other ontologies (TODO how to test)
 
-
-
-Features-to-be-tested:
-Linking to an ontology
-Linking to an ontology term 
-API for retrieving/submitting/updating/querying data.
-UI (search/biosolr), list of all ontologies, 
-Checking for updates in other ontologies
-Ontology import and export
 Maintenance
 Step5: Sustainability of local service.  importing ontology to a service when it is running.(without re-running the docker). (Eva, Fuqi).
-
-References:
-1.     Documentation < Ontology Lookup Service < EMBL-EBI [Internet]. [cited 2020 Mar 9]. Available from: https://www.ebi.ac.uk/ols/docs/website
-Côté, Richard, Florian Reisinger, Lennart Martens, Harald Barsnes, Juan Antonio Vizcaino, and Henning Hermjakob. ‘The Ontology Lookup Service: Bigger and Better’. Nucleic Acids Research 38, no. Web Server issue (July 2010): W155-160. https://doi.org/10.1093/nar/gkq331.
-‘Documentation < Ontology Lookup Service < EMBL-EBI’. Accessed 9 March 2020. https://www.ebi.ac.uk/ols/docs/website.
-

@@ -6,10 +6,11 @@ TODO:__TOC__
 
 ## Main Objectives:
 
-## Authors (please add your name):
+## Authors :
 |Name|Institute|ORCID|Contributions|
 |--|--|--|--|
 |Fuqi Xu|EMBL-EBI|TODO|TODO|
+|Eva Martin | BSC |TODO|TODO |
 
 ## Ingredients:
 - OLS Docker image 

@@ -54,8 +54,10 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 3. Loading ontologies into OLS 
 
-Ontology can be added either by adding the URL to the ontology or loading from disk. Both OBO (DOI:10.25504/FAIRsharing.aa0eat) and [OWL](https://www.w3.org/TR/owl-overview/) ( DOI:10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`.
-3.1. OLS configuration file
+Ontology can be added either by adding the URL to the ontology or loading from disk. Both OBO (DOI:10.25504/FAIRsharing.aa0eat) and [OWL](https://www.w3.org/TR/owl-overview/) ( DOI:10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`. 
+
+3.1. OLS configuration file 
+
 An example configuration file to load OEF ontology into OLS is shown below (from https://www.ebi.ac.uk/ols/docs/installation-guide): 
 
 ```

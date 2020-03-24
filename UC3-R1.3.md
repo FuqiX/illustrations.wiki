@@ -53,9 +53,11 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 
 3. Loading ontologies into OLS 
+
 Ontology can be added either by adding the URL to the ontology or loading from disk. Both OBO (DOI:10.25504/FAIRsharing.aa0eat) and [OWL](https://www.w3.org/TR/owl-overview/) ( DOI:10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`.
 3.1. OLS configuration file
-An example configuration file to load OEF ontology into OLS is shown below (from https://www.ebi.ac.uk/ols/docs/installation-guide):
+An example configuration file to load OEF ontology into OLS is shown below (from https://www.ebi.ac.uk/ols/docs/installation-guide): 
+
 ```
 ## EFO
 # * are required fields
@@ -93,18 +95,23 @@ The required fields are:
 
 [TODO Check building with minimal fields]
 
-Configuration files for all the ontologies in the EBI OLS, including all ontologies in the [OBO Foundry](http://www.obofoundry.org/), can be directly downloaded through the EBI OLS API using the URL:
+Configuration files for all the ontologies in the EBI OLS, including all ontologies in the [OBO Foundry](http://www.obofoundry.org/), can be directly downloaded through the EBI OLS API using the URL: 
+
 ```sh
 https://www.ebi.ac.uk/ols/api/ols-config\?ids\=<ontologies-ids-list>
 ```
-For instance,, in order to download ontology metadata of EFO and AERO, we use:
+
+For instance, in order to download ontology metadata of EFO and AERO, we use: 
+
 ```sh
 # e.g. Download ontology metadata of EFO and AERO from the public OLS.
 wget -O ols-config.yaml https://www.ebi.ac.uk/ols/api/ols-config\?ids\=aero,efo
 ```
 
-3.2 Loading ontologies using PURL.
-To add an ontology from a PURL, specify the PURL must be specified in configuration file as follows: `ontology_purl: <PURL>`. For example:
+3.2 Loading ontologies using PURL. 
+
+To add an ontology from a PURL, specify the PURL must be specified in configuration file as follows: `ontology_purl: <PURL>`. For example: 
+
 ```
 ## EFO
 
@@ -117,19 +124,14 @@ To add an ontology from a PURL, specify the PURL must be specified in configurat
     ontology_purl: http://www.ebi.ac.uk/efo/efo.owl
 ```
   
-3.3 Loading ontologies from disk
-[EVA: using GO as an example because MONDO was too big, taking more than half an hour to build and EFO was already used in the previous example]
-To add a local ontology to the service, first copy the ontology file inside the docker directory. In the configuration file `ontology_purl: file:///opt/ols/<filename>.owl`.
-For example, to load the GO ontology from disk:
-Step 1. Download the ontology.
-In this example, the ontology is in OWL format (OBO is also accepted) and is downloaded directly in the OLS directory ([EVA: this may change, docker structure is a bit ugly]).
-```
-wget -O go.owl  http://purl.obolibrary.org/obo/go.owl
-```
-The configuration file, `ols-config.yaml` is:
-```
-"@context":
+3.3 Loading ontologies from disk 
 
+[EVA: using GO as an example because MONDO was too big, taking more than half an hour to build and EFO was already used in the previous example] 
+
+To add a local ontology to the service, first copy the ontology file inside the docker directory. In the configuration file `ontology_purl: file:///opt/ols/<filename>.owl`. 
+
+For example, to load the GO ontology from disk, the ontology file `go.owl` is places inside the OLS directory and the following metadata is added to the configuration file `ols-config.yaml`:
+```
 ontologies:
 
 ## GO
@@ -156,12 +158,14 @@ to:
 ENV JAVA_OPTS "-Xmx2g -Xms
 2g"
 
-2. Image building exits with error: `GC overhead limit exceeded`
-In order to fix, change:
+2. Image building exits with error: `GC overhead limit exceeded` 
+
+In order to fix, change: 
+
 ```
 ENV JAVA_OPTS "-Xmx2g -Xms1g"
-```
-for
+``` 
+for 
 ```
 ENV JAVA_OPTS "-Xmx2g -Xms2g"
 ```

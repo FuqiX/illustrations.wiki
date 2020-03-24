@@ -18,11 +18,12 @@ TODO:__TOC__
 - OLS Documentation: Build a local version of OLS(without Docker)
 ## Intro & Background:
 ### Target audience: 
-Bioinformaticians. Background knowledge required for the recipes. (bash, ontology, etc.) (Eva)
+Bioinformaticians. Background knowledge required for the recipes. (bash, ontology, etc.) (Eva) 
+
 This recipe is intended for users with, at least, basic command line and docker knowledge that allow them to download and install packages, as well as build and run docker images.
 
 ### Introduction
-Ontology lookup service, OLS, is a repository for biomedical ontologies It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the Open Biological and Biomedical Ontology (OBO) Foundry guidelines and connected with other ontology services. It provides both web interface and API to search and browser ontologies. TODO: add reference and links
+[Ontology lookup service](https://www.ebi.ac.uk/ols/index), OLS, is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connected with other ontology services. It provides both web interface and API to search and browser ontologies. TODO: add reference
 
 ## Step by step guide:
 

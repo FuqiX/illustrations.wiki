@@ -27,14 +27,14 @@ This recipe is intended for users with, at least, basic command line and docker 
 
 ## Step by step guide:
 
-1. Installing dependencies
+### 1. Installing dependencies
 
 |Software|Version|Description|Installation|
 |--|--|--|--|
 |Git|TODO >=2.17.1|Get the versioned source file|Official guide(TODO add link)|
 |Docker| TODO >=18.09.9|Deliver software in containers |Official guide(TODO add link)|
 
-2. Set up OLS in local environment
+### 2. Set up OLS in local environment
 
 ```sh
 ## Download OLS docker image
@@ -55,11 +55,11 @@ sudo docker run -d -p 80:80 -t ols
 The local OLS service can be accessed at http://localhost:8080/index 
 
 
-3. Loading ontologies into OLS 
+### 3. Loading ontologies into OLS 
 
 Ontology can be added either by adding the URL to the ontology or loading from disk. Both OBO (DOI:10.25504/FAIRsharing.aa0eat) and [OWL](https://www.w3.org/TR/owl-overview/) ( DOI:10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`. 
 
-3.1. OLS configuration file 
+#### 3.1. OLS configuration file 
 
 An example configuration file to load OEF ontology into OLS is shown below (from https://www.ebi.ac.uk/ols/docs/installation-guide): 
 
@@ -113,7 +113,7 @@ For instance, in order to download ontology metadata of EFO and AERO, we use:
 wget -O ols-config.yaml https://www.ebi.ac.uk/ols/api/ols-config\?ids\=aero,efo
 ```
 
-3.2 Loading ontologies using PURL. 
+#### 3.2 Loading ontologies using PURL. 
 
 To add an ontology from a PURL, specify the PURL must be specified in configuration file as follows: `ontology_purl: <PURL>`. For example: 
 
@@ -129,7 +129,7 @@ To add an ontology from a PURL, specify the PURL must be specified in configurat
     ontology_purl: http://www.ebi.ac.uk/efo/efo.owl
 ```
   
-3.3 Loading ontologies from disk 
+### 3.3 Loading ontologies from disk 
 
 [EVA: using GO as an example because MONDO was too big, taking more than half an hour to build and EFO was already used in the previous example] 
 
@@ -154,15 +154,15 @@ ontologies:
 
 
 ## Troubleshooting
-1. Building process runs out of memory wit the following message:
-Exception in thread "cluster-2-127.0.0.1:27017" java.lang.OutOfMemoryError: Java heap space
-    This issue can be solved by increasing the maximum heap size used by the Java Virtual Machine. Prior to building the image, inside the Dockerfile, change the parameter “JAVA_OPTS” from:
-ENV JAVA_OPTS "-Xmx1g"
+### 1. Building process runs out of memory wit the following message:
+`Exception in thread "cluster-2-127.0.0.1:27017" java.lang.OutOfMemoryError: Java heap space`
+    This issue can be solved by increasing the maximum heap size used by the Java Virtual Machine. Prior to building the image, inside the Dockerfile, change the parameter `“JAVA_OPTS” `from:
+`ENV JAVA_OPTS "-Xmx1g"`
 to:
-ENV JAVA_OPTS "-Xmx2g -Xms
-2g"
+`ENV JAVA_OPTS "-Xmx2g -Xms
+2g"`
 
-2. Image building exits with error: `GC overhead limit exceeded` 
+### 2. Image building exits with error: `GC overhead limit exceeded` 
 
 In order to fix, change: 
 
@@ -181,7 +181,7 @@ The local OLS supports :
 - UI (search/biosolr) (TODO not working)
 - Checking for updates in other ontologies (TODO how to test)
 
-Also, the dockerfile needed some modifications in order to accept more than one ontologies. We should make all he files available. Passible as a Fork of the EBISPOT/OLS-docker repo.
+Also, the docker file needed some modifications in order to accept more than one ontologies. We should make all the files available. Passible as a Fork of the EBISPOT/OLS-docker repo.
 
 Maintenance
 Step5: Sustainability of local service.  importing ontology to a service when it is running.(without re-running the docker). (Eva, Fuqi).

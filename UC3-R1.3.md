@@ -177,10 +177,6 @@ ENV JAVA_OPTS "-Xmx2g -Xms2g"
 ## Summary (TODO)
 The local OLS supports :
 - API for retrieving/submitting/updating/querying data.
-```sh
-#e.g. Retrieving all loaded ontologies
-curl -L 'localhost:8080/api/ontologies' -i
-```
 - Linking to an ontology/ Linking to an ontology term  (TODO not working)
 - UI (search/biosolr) (TODO not working)
 - Checking for updates in other ontologies (TODO how to test)

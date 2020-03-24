@@ -152,7 +152,6 @@ ontologies:
 [TODO: understand difference between ols-config.yaml and obo-config.yaml]
 (TODO: how to get config from obo foundry. Can't load)
 
-4. Querying through the API.
 
 ## Troubleshooting
 1. Building process runs out of memory wit the following message:

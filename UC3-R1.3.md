@@ -52,7 +52,7 @@ sudo docker run -d -p 80:80 -t ols
 The local OLS service can be accessed at http://localhost:8080/index 
 
 
-3. Loading ontologies into OLS
+3. Loading ontologies into OLS 
 Ontology can be added either by adding the URL to the ontology or loading from disk. Both OBO (DOI:10.25504/FAIRsharing.aa0eat) and [OWL](https://www.w3.org/TR/owl-overview/) ( DOI:10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`.
 3.1. OLS configuration file
 An example configuration file to load OEF ontology into OLS is shown below (from https://www.ebi.ac.uk/ols/docs/installation-guide):
@@ -142,9 +142,10 @@ ontologies:
     ontology_purl: file:///opt/ols/go.owl
 ```
 
-[TODO: undestand difference between ols-config.yaml and obo-config.yaml]
+[TODO: understand difference between ols-config.yaml and obo-config.yaml]
 (TODO: how to get config from obo foundry. Can't load)
 
+4. Querying through the API.
 
 ## Troubleshooting
 1. Building process runs out of memory wit the following message:
@@ -165,8 +166,6 @@ for
 ENV JAVA_OPTS "-Xmx2g -Xms2g"
 ```
 
-
-
 ## Summary (TODO)
 The local OLS supports :
 - API for retrieving/submitting/updating/querying data.
@@ -177,6 +176,8 @@ curl -L 'localhost:8080/api/ontologies' -i
 - Linking to an ontology/ Linking to an ontology term  (TODO not working)
 - UI (search/biosolr) (TODO not working)
 - Checking for updates in other ontologies (TODO how to test)
+
+Also, the dockerfile needed some modifications in order to accept more than one ontologies. We should make all he files available. Passible as a Fork of the EBISPOT/OLS-docker repo.
 
 Maintenance
 Step5: Sustainability of local service.  importing ontology to a service when it is running.(without re-running the docker). (Eva, Fuqi).

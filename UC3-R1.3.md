@@ -100,6 +100,8 @@ Ontology metadata can be downloaded from either the OBO foundry, or the EBI OLS.
 
 #### 3.1. Creating your own ontology metadata.
 
+> :bulb: **Hint:** not sure about the need of this section ("Creating your own ontology metadata") if we put the required fields and links to metadata specification in the previous paragraph, since it is obvious how to generate your metadata: just follow the specification.
+
 OLS provides an [example configuration file](https://www.ebi.ac.uk/ols/docs/installation-guide) to load EFO ontology. The mandatory ontology metadata are listed in the table below:
 
 |Attribute|Description|

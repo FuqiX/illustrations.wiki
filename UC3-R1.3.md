@@ -81,8 +81,6 @@ OLS provides an [example configuration file](https://www.ebi.ac.uk/ols/docs/inst
 |uri|The ontology URL|
 |ontology_purl|URL to get the ontology from|
 
-[TODO Check building with minimal fields]
-
 To add an ontology from a PURL, specify the PURL must be specified in configuration file as follows: `ontology_purl: <PURL>`. For example: 
 
 ```

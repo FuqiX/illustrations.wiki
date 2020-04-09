@@ -1,23 +1,37 @@
 # Recipe 1.3: How to deploy the service internally
 
-TODO:__TOC__
+- [Main Objectives:](#main-objectives-)
+- [Ingredients:](#ingredients-)
+- [Introduction](#introduction)
+- [Step by step guide:](#step-by-step-guide-)
+    * [1. Installing dependencies](#1-installing-dependencies)
+    * [2. Set up OLS in local environment](#2-set-up-ols-in-local-environment)
+    * [3. Loading ontologies into OLS](#3-loading-ontologies-into-ols)
+      + [3.1. Creating your own ontology metadata.](#31-creating-your-own-ontology-metadata)
+      + [3.2 Downloading configuration files from EBI OLS.](#32-downloading-configuration-files-from-ebi-ols)
+      + [3.3 Loading ontologies from disk](#33-loading-ontologies-from-disk)
+        - [Troubleshooting](#troubleshooting)
+- [Summary (TODO)](#summary--todo-)
+- [Maintenance](#maintenance)
+- [Authors :](#authors--)
+- [License](#License)
 
 ## Main Objectives:
 
-Recipe on how to deploy ontology services, take Ontology Lookup Service (OLS) as an example.
+How to deploy public ontology services in local machines, take the EBI Ontology Lookup Service (OLS) as an example.
 
 ## Ingredients:
 - [OLS Docker image](https://github.com/EBISPOT/OLS-docker) 
 - [OLS Documentation: Build a local version of OLS(without Docker)](https://www.ebi.ac.uk/ols/docs/installation-guide)
 - [Ontology metadata in OBO foundry](https://github.com/OBOFoundry/purl.obolibrary.org/tree/master/config)
 
-## Intro & Background:
+### Introduction
 
 Target audience: Bioinformaticians. Background knowledge required for the recipes. (bash, ontology, etc.) (Eva) 
 
 This recipe is intended for users with, at least, basic command line and docker knowledge that allow them to download and install packages, as well as build and run docker images.
 
-### Introduction
+
 [Ontology lookup service, OLS](https://www.ebi.ac.uk/ols/index) is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connected with other ontology services. It provides both web interface and API to search and browser ontologies. 
 
 ## Step by step guide:
@@ -145,3 +159,7 @@ Step5: Sustainability of local service.  importing ontology to a service when it
 |--|--|--|--|
 |Fuqi Xu|EMBL-EBI|TODO|TODO|
 |Eva Martin | BSC |TODO|TODO |
+
+## License:
+
+<a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://mirrors.creativecommons.org/presskit/buttons/80x15/png/by-sa.png" height="20"/></a>

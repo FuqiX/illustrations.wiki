@@ -138,8 +138,6 @@ wget -O ols-config.yaml https://www.ebi.ac.uk/ols/api/ols-config\?ids\=aero,efo
 
 #### 3.3 Loading ontologies from disk 
 
-[EVA: using GO as an example because MONDO was too big, taking more than half an hour to build and EFO was already used in the previous example] 
-
 To add a local ontology to the service, first copy the ontology file inside the docker directory. In the configuration file `ontology_purl: file:///opt/ols/<filename>.owl`. 
 
 For example, to load the GO ontology from disk, the ontology file `go.owl` is placed inside the OLS directory and the following metadata is added to the configuration file `ols-config.yaml`:
@@ -156,7 +154,6 @@ ontologies:
     ontology_purl: file:///opt/ols/go.owl
 ```
 
-[TODO: understand difference between ols-config.yaml and obo-config.yaml]
 (TODO: how to get config from obo foundry. Can't load)
 
 

@@ -26,11 +26,17 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 - [Ontology metadata in OBO foundry](https://github.com/OBOFoundry/purl.obolibrary.org/tree/master/config)
 
 ### Introduction
-This recipe is intended for bioinformaticians or developers who wants to explore public ontologies and ontology services. The users are expected to be familiar with Bash and command line tools. Knowledge about building and running docker images allows users further customize the local OLS machine)
+
+> :bulb: **Hint:** This recipe is intended for users with, at least, basic command line and docker knowledge that allows them to download and install packages, as well as build and run docker images.
+
+> (TODO:is docker knowledge a must? I hope to use this recipe as a blackbox, dont learn to know docker?
+
+> ? This recipe is intended for bioinformaticians or developers who wants to explore public ontologies and ontology services. The users are expected to be familiar with Bash and command line tools. Knowledge about building and running docker images allows users further customize the local OLS machine)
 
 [Ontology lookup service (OLS)](https://www.ebi.ac.uk/ols/index) is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connects with other ontology services. It provides both web interface and API to search and browser ontologies. 
 
-## TODO: add flowchart
+## Graphic view
+[![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltMb2FkIG9udG9sb2dpZXNdXG4gICAgQiAtLT4gQ1tTZXQgdXAgbG9jYWwgT0xTXVxuXG4gICAgc3ViZ3JhcGggR2V0IG9udG9sb2d5IG1ldGFkYXRhXG4gICAgRChGcm9tIHRoZSBFQkkgT0xTKSBcbiAgICBFKEZyb20gdGhlIE9CTyBmb3VuZHJ5KVxuICAgIEYoQnkgY3JlYXRpbmcgeW91ciBvd24gbWV0YWRhdGEpXG4gICAgZW5kXG5cbiAgICBEIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltMb2FkIG9udG9sb2dpZXNdXG4gICAgQiAtLT4gQ1tTZXQgdXAgbG9jYWwgT0xTXVxuXG4gICAgc3ViZ3JhcGggR2V0IG9udG9sb2d5IG1ldGFkYXRhXG4gICAgRChGcm9tIHRoZSBFQkkgT0xTKSBcbiAgICBFKEZyb20gdGhlIE9CTyBmb3VuZHJ5KVxuICAgIEYoQnkgY3JlYXRpbmcgeW91ciBvd24gbWV0YWRhdGEpXG4gICAgZW5kXG5cbiAgICBEIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 
 ## Step by step guide:
 

@@ -5,6 +5,7 @@
 ## TODO discuss a general ontology service or OLS in particular.
 
 ## AI: feedback to Squad1. more ontology service
+## AI: change it to markdown
 
 - [Main Objectives:](#main-objectives-)
 - [Ingredients:](#ingredients-)
@@ -57,32 +58,6 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 |--|--|--|--|
 |Git| >=2.17.1|Get the versioned source file|[Official guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)|
 |Docker| >=18.09.9|Deliver software in containers |[Official guide](https://docs.docker.com/install/)|
-
-### 2. Set up OLS in the local environment (TODO not sure if step2 or step 3 should come first) 
-
-> I would say 2 and 3 come first, yes: 
-
-> 1. Getting configuration files ready
-
-> 2. Setting up OLS
-
-```sh
-## Download OLS docker image
-git clone https://github.com/EBISPOT/OLS-docker
-cd OLS-docker
-
-##  Start docker
-sudo snap services
-sudo snap start docker
-
-## Build OLS docker image
-sudo docker build -t ols .
-
-## Run OLS docker image at port 8080
-sudo docker run -d -p 80:80 -t ols
-```
-
-The local OLS service can be accessed at http://localhost:8080/index 
 
 ### 3. Loading ontologies into OLS 
 
@@ -146,7 +121,7 @@ To add an ontology from a PURL, specify the PURL must be specified in configurat
     ontology_purl: http://www.ebi.ac.uk/efo/efo.owl
 ```
 
-#### 3.2 Downloading configuration files from EBI OLS.
+#### 2.2 Downloading configuration files from EBI OLS.
 
 For ontologies included in the EBI OLS, the metadata can be downloaded directly using the OLS API using the ontology ID. 
 
@@ -158,7 +133,7 @@ For ontologies included in the EBI OLS, the metadata can be downloaded directly 
 wget -O ols-config.yaml https://www.ebi.ac.uk/ols/api/ols-config\?ids\=aero,efo
 ```
 
-#### 3.3 Loading ontologies from disk 
+#### 2.3 Loading ontologies from disk 
 
 To add a local ontology to the service, first copy the ontology file inside the docker directory. In the configuration file `ontology_purl: file:///opt/ols/<filename>.owl`. 
 
@@ -176,7 +151,33 @@ ontologies:
     ontology_purl: file:///opt/ols/go.owl
 ```
 
-#### 3.4 Loading ontologies from OBO Foundry
+#### 2.4 Loading ontologies from OBO Foundry
+
+### 3. Set up OLS in the local environment (TODO not sure if step2 or step 3 should come first) 
+
+> I would say 2 and 3 come first, yes: 
+
+> 1. Getting configuration files ready
+
+> 2. Setting up OLS
+
+```sh
+## Download OLS docker image
+git clone https://github.com/EBISPOT/OLS-docker
+cd OLS-docker
+
+##  Start docker
+sudo snap services
+sudo snap start docker
+
+## Build OLS docker image
+sudo docker build -t ols .
+
+## Run OLS docker image at port 8080
+sudo docker run -d -p 80:80 -t ols
+```
+
+The local OLS service can be accessed at http://localhost:8080/index 
 
 
 ### Troubleshooting

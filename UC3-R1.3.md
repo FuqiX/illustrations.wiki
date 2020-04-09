@@ -27,12 +27,15 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 
 ### Introduction
 
-Target audience: Bioinformaticians. Background knowledge required for the recipes. (bash, ontology, etc.) (Eva) 
+> :bulb: **Hint:** This recipe is intended for users with, at least, basic command line and docker knowledge that allows them to download and install packages, as well as build and run docker images.
 
-This recipe is intended for users with, at least, basic command line and docker knowledge that allow them to download and install packages, as well as build and run docker images.
+> (TODO:is docker knowledge a must? I hope to use this recipe as a blackbox, dont learn to know docker?
 
+> ? This recipe is intended for bioinformaticians or developers who wants to explore public ontologies and ontology services. The users are expected to be familiar with Bash and command line tools. Knowledge about building and running docker images allows users further customize the local OLS machine)
 
-[Ontology lookup service, OLS](https://www.ebi.ac.uk/ols/index) is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connected with other ontology services. It provides both web interface and API to search and browser ontologies. 
+[Ontology lookup service (OLS)](https://www.ebi.ac.uk/ols/index) is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connects with other ontology services. It provides both web interface and API to search and browser ontologies. 
+
+## TODO: add flowchart
 
 ## Step by step guide:
 
@@ -40,10 +43,10 @@ This recipe is intended for users with, at least, basic command line and docker 
 
 |Software|Version|Description|Installation|
 |--|--|--|--|
-|Git|TODO >=2.17.1|Get the versioned source file|[Official guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)|
-|Docker| TODO >=18.09.9|Deliver software in containers |[Official guide](https://docs.docker.com/install/)|
+|Git| >=2.17.1|Get the versioned source file|[Official guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)|
+|Docker| >=18.09.9|Deliver software in containers |[Official guide](https://docs.docker.com/install/)|
 
-### 2. Set up OLS in local environment
+### 2. Set up OLS in the local environment (TODO not sure if step2 or step 3 should come first)
 
 ```sh
 ## Download OLS docker image
@@ -65,7 +68,7 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 ### 3. Loading ontologies into OLS 
 
-Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`. The ontology metadata can be downloaded from the OBO foundry and the EBI OLS. Users can also provide their own ontology metadata.
+Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`. The ontology metadata can be downloaded from either the OBO foundry, or the EBI OLS. Users can also provide their own ontology metadata.
 
 #### 3.1. Creating your own ontology metadata.
 
@@ -130,7 +133,7 @@ ontologies:
 
 
 ### Troubleshooting
-1. Building process runs out of memory wit the following message:
+1. Building process runs out of memory with the following message:
 `Exception in thread "cluster-2-127.0.0.1:27017" java.lang.OutOfMemoryError: Java heap space`
     This issue can be solved by increasing the maximum heap size used by the Java Virtual Machine. Prior to building the image, inside the Dockerfile, change the parameter `“JAVA_OPTS” `from:
 `ENV JAVA_OPTS "-Xmx1g"`
@@ -142,17 +145,15 @@ to:
 
 In order to fix, change `ENV JAVA_OPTS "-Xmx2g -Xms1g` for `ENV JAVA_OPTS "-Xmx2g -Xms2g"`
 
-## Summary (TODO)
-The local OLS supports :
-- API for retrieving/submitting/updating/querying data.
-- Linking to an ontology/ Linking to an ontology term  (TODO not working)
-- UI (search/biosolr) (TODO not working)
-- Checking for updates in other ontologies (TODO how to test)
+## Summary
+The local OLS provides :
+- API endpoints for retrieving, submitting, updating, and querying ontology data.
+- A user interface for searching and browsing ontology and ontology terms.
+- A automatic ontology update function for retrieving updates in ontologies it includes. (TODO)
+
+For A complete discription of the service, please check the OLS documentations. (TODO)
 
 Also, the docker file needed some modifications in order to accept more than one ontologies. We should make all the files available. Passible as a Fork of the EBISPOT/OLS-docker repo.
-
-## Maintenance
-Step5: Sustainability of local service.  importing ontology to a service when it is running.(without re-running the docker). (Eva, Fuqi).
 
 ## Authors :
 |Name|Institute|ORCID|Contributions|

@@ -1,5 +1,8 @@
 # Recipe 1.3: How to deploy the service internally
 
+## TODO update TOC
+## TODO remove all EFO examples, EFO is too big
+
 - [Main Objectives:](#main-objectives-)
 - [Ingredients:](#ingredients-)
 - [Introduction](#introduction)

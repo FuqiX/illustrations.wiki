@@ -39,6 +39,8 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 ## Graphic view
 [![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltMb2FkIG9udG9sb2dpZXNdXG4gICAgQiAtLT4gQ1tTZXQgdXAgbG9jYWwgT0xTXVxuXG4gICAgc3ViZ3JhcGggR2V0IG9udG9sb2d5IG1ldGFkYXRhXG4gICAgRChGcm9tIHRoZSBFQkkgT0xTKSBcbiAgICBFKEZyb20gdGhlIE9CTyBmb3VuZHJ5KVxuICAgIEYoQnkgY3JlYXRpbmcgeW91ciBvd24gbWV0YWRhdGEpXG4gICAgZW5kXG5cbiAgICBEIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltMb2FkIG9udG9sb2dpZXNdXG4gICAgQiAtLT4gQ1tTZXQgdXAgbG9jYWwgT0xTXVxuXG4gICAgc3ViZ3JhcGggR2V0IG9udG9sb2d5IG1ldGFkYXRhXG4gICAgRChGcm9tIHRoZSBFQkkgT0xTKSBcbiAgICBFKEZyb20gdGhlIE9CTyBmb3VuZHJ5KVxuICAgIEYoQnkgY3JlYXRpbmcgeW91ciBvd24gbWV0YWRhdGEpXG4gICAgZW5kXG5cbiAgICBEIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 
+> :bulb: **Hint:** It seems here that 'from the EBI OLS' is the only one exporting to 'Load ontologies'. And maybe we can add a and/or between the options (not so sure about this last suggestion) 
+
 ## Step by step guide:
 
 ### 1. Installing dependencies
@@ -70,7 +72,7 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 ### 3. Loading ontologies into OLS 
 
-Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration files `ols-config.yaml`, if the metadata follows the [ols specification](https://www.ebi.ac.uk/ols/docs/installation-guide#_configurations), or `obo-config.yaml`, if metadata follows the [OBO Foundry specification](http://obofoundry.github.io/faq/how-do-i-edit-metadata.html). In either case, there are three mandatory fields: 
+Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration files `ols-config.yaml`, if the metadata follows the [ols specification](https://www.ebi.ac.uk/ols/docs/installation-guide), or `obo-config.yaml`, if metadata follows the [OBO Foundry specification](http://obofoundry.github.io/faq/how-do-i-edit-metadata.html). In either case, there are three mandatory fields: 
 
 > :bulb: **Hint:** I think the mandatory fields, common to `obo-config` and `ols-config`, belong here, since they are not specific to ontologies you manually prepare, but for all.
 

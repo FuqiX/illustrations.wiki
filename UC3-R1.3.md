@@ -53,7 +53,11 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 |Git| >=2.17.1|Get the versioned source file|[Official guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)|
 |Docker| >=18.09.9|Deliver software in containers |[Official guide](https://docs.docker.com/install/)|
 
-### 2. Set up OLS in the local environment (TODO not sure if step2 or step 3 should come first)
+### 2. Set up OLS in the local environment (TODO not sure if step2 or step 3 should come first) 
+
+> I would say 2 and 3 come first, yes: 
+> Getting configuration files ready
+> Setting up OLS
 
 ```sh
 ## Download OLS docker image
@@ -103,11 +107,11 @@ Ontology metadata can be downloaded from either the OBO foundry, or the EBI OLS.
 
 #### 3.1. Creating your own ontology metadata.
 
-> :bulb: **Hint:** not sure about the need of this section ("Creating your own ontology metadata") if we put the required fields and links to metadata specification in the previous paragraph, since it is obvious how to generate your metadata: just follow the specification.
-> I would organize it like:
-> From disk
-> From OLS EBI
-> From OBO Foundry [TODO]
+> :bulb: **Hint:** not sure about the need of this section ("Creating your own ontology metadata") if we put the required fields and links to metadata specification in the previous paragraph, since it is obvious how to generate your metadata: just follow the specification. 
+> I would organize it like: 
+> From disk 
+> From OLS EBI 
+> From OBO Foundry [TODO] 
 
 OLS provides an [example configuration file](https://www.ebi.ac.uk/ols/docs/installation-guide) to load EFO ontology. The mandatory ontology metadata are listed in the table below:
 

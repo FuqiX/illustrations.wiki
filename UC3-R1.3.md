@@ -29,7 +29,8 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 
 > :bulb: **Hint:** This recipe is intended for users with, at least, basic command line and docker knowledge that allows them to download and install packages, as well as build and run docker images.
 
-> (TODO:is docker knowledge a must? I hope to use this recipe as a blackbox, dont learn to know docker?
+> (TODO:is docker knowledge a must? I hope to use this recipe as a blackbox, dont learn to know docker? 
+> No, not a must, following paragraph is perfect
 
 > ? This recipe is intended for bioinformaticians or developers who wants to explore public ontologies and ontology services. The users are expected to be familiar with Bash and command line tools. Knowledge about building and running docker images allows users further customize the local OLS machine)
 

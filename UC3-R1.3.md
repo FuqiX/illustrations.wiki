@@ -26,12 +26,7 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 - [Ontology metadata in OBO foundry](https://github.com/OBOFoundry/purl.obolibrary.org/tree/master/config)
 
 ### Introduction
-
-> :bulb: **Hint:** This recipe is intended for users with, at least, basic command line and docker knowledge that allows them to download and install packages, as well as build and run docker images.
-
-> (TODO:is docker knowledge a must? I hope to use this recipe as a blackbox, dont learn to know docker?
-
-> ? This recipe is intended for bioinformaticians or developers who wants to explore public ontologies and ontology services. The users are expected to be familiar with Bash and command line tools. Knowledge about building and running docker images allows users further customize the local OLS machine)
+This recipe is intended for bioinformaticians or developers who wants to explore public ontologies and ontology services. The users are expected to be familiar with Bash and command line tools. Knowledge about building and running docker images allows users further customize the local OLS machine)
 
 [Ontology lookup service (OLS)](https://www.ebi.ac.uk/ols/index) is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connects with other ontology services. It provides both web interface and API to search and browser ontologies. 
 

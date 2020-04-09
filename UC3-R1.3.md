@@ -1,7 +1,10 @@
-# Recipe 1.3: How to deploy the service internally
+# Recipe 1.3: How to deploy the service internally, using OLS as an examplar.
 
 ## TODO update TOC
 ## TODO remove all EFO examples, EFO is too big
+## TODO discuss a general ontology service or OLS in particular.
+
+## AI: feedback to Squad1. more ontology service
 
 - [Main Objectives:](#main-objectives-)
 - [Ingredients:](#ingredients-)

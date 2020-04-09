@@ -70,7 +70,7 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 ### 3. Loading ontologies into OLS 
 
-Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration files `ols-config.yaml`, if the metadata follows the [ols configuration format](https://www.ebi.ac.uk/ols/docs/installation-guide#_configurations), or `obo-config.yaml`, if metadata follows the [OBO Foundry specification](http://obofoundry.github.io/faq/how-do-i-edit-metadata.html). In either case, there are three mandatory fields: 
+Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration files `ols-config.yaml`, if the metadata follows the [ols specification](https://www.ebi.ac.uk/ols/docs/installation-guide#_configurations), or `obo-config.yaml`, if metadata follows the [OBO Foundry specification](http://obofoundry.github.io/faq/how-do-i-edit-metadata.html). In either case, there are three mandatory fields: 
 
 > :bulb: **Hint:** I think the mandatory fields, common to `obo-config` and `ols-config`, belong here, since they are not specific to ontologies you manually prepare, but for all.
 

@@ -70,7 +70,31 @@ The local OLS service can be accessed at http://localhost:8080/index
 
 ### 3. Loading ontologies into OLS 
 
-Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration file `ols-config.yaml`. The ontology metadata can be downloaded from either the OBO foundry, or the EBI OLS. Users can also provide their own ontology metadata.
+Ontologies in both [OBO](https://fairsharing.org/10.25504/FAIRsharing.aa0eat) and [OWL](https://fairsharing.org/10.25504/FAIRsharing.atygwy) formats can be loaded to OLS by adding ontology metadata to the configuration files `ols-config.yaml`, if the metadata follows the [ols configuration format](https://www.ebi.ac.uk/ols/docs/installation-guide#_configurations), or `obo-config.yaml`, if metadata follows the [OBO Foundry specification](http://obofoundry.github.io/faq/how-do-i-edit-metadata.html). In either case, there are three mandatory fields: 
+
+> :bulb: **Hint:** I think the mandatory fields, common to `obo-config` and `ols-config`, belong here, since they are not specific to ontologies you manually prepare, but for all.
+
+|Attribute|Description|
+|--|--|
+|id|Short unique id for the ontology|
+|uri|The ontology URL|
+|ontology_purl|URL to get the ontology from| 
+
+To add an ontology from a PURL, specify the PURL must be specified in configuration file as follows: `ontology_purl: <PURL>`. For example: 
+
+```
+## EFO
+
+  - id: efo
+    preferredPrefix: EFO
+    title: Experimental Factor Ontology
+    uri: http://www.ebi.ac.uk/efo/efo.owl
+    description: "The Experimental Factor Ontology (EFO) provides a systematic description of many experimental variables available in EBI databases, and for projects such as the GWAS catalog"
+    homepage: https://www.ebi.ac.uk/efo/
+    ontology_purl: http://www.ebi.ac.uk/efo/efo.owl
+```
+
+Ontology metadata can be downloaded from either the OBO foundry, or the EBI OLS. Users can also provide their own ontology metadata. 
 
 #### 3.1. Creating your own ontology metadata.
 

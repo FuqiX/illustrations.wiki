@@ -11,8 +11,9 @@
     * [2. Set up OLS in local environment](#2-set-up-ols-in-local-environment)
     * [3. Loading ontologies into OLS](#3-loading-ontologies-into-ols)
       + [3.1. Creating your own ontology metadata.](#31-creating-your-own-ontology-metadata)
-      + [3.2 Downloading configuration files from EBI OLS.](#32-downloading-configuration-files-from-ebi-ols)
-      + [3.3 Loading ontologies from disk](#33-loading-ontologies-from-disk)
+      + [3.2. Downloading configuration files from EBI OLS.](#32-downloading-configuration-files-from-ebi-ols)
+      + [3.3. Loading ontologies from disk](#33-loading-ontologies-from-disk)
+      + [3.4. Loading ontologies from OBO Foundry](#34-loading-ontologies-from-obo-foundry)
         - [Troubleshooting](#troubleshooting)
 - [Summary (TODO)](#summary--todo-)
 - [Maintenance](#maintenance)
@@ -41,7 +42,7 @@ How to deploy public ontology services in local machines, take the EBI Ontology 
 [Ontology lookup service (OLS)](https://www.ebi.ac.uk/ols/index) is a repository for biomedical ontologies. It serves as a single point of access to query, browser and navigates different ontologies. OLS supports the [Open Biological and Biomedical Ontology (OBO) Foundry](http://www.obofoundry.org/) guidelines and connects with other ontology services. It provides both web interface and API to search and browser ontologies. 
 
 ## Graphic view
-[![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltQcmVwYXJlIG9udG9sb2dpZXMgdG8gYmUgbG9hZGVkXVxuICAgIEIgLS0-IENbU2V0IHVwIGxvY2FsIE9MU11cblxuICAgIHN1YmdyYXBoIEdldCBvbnRvbG9neSBtZXRhZGF0YVxuICAgIEQoRnJvbSB0aGUgRUJJIE9MUykgXG4gICAgRShGcm9tIHRoZSBPQk8gZm91bmRyeSlcbiAgICBGKEJ5IGNyZWF0aW5nIHlvdXIgb3duIG1ldGFkYXRhKVxuICAgIGVuZFxuXG4gICAgRCAtLi0-QlxuICAgIEUgLS4tPkJcbiAgICBGIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltQcmVwYXJlIG9udG9sb2dpZXMgdG8gYmUgbG9hZGVkXVxuICAgIEIgLS0-IENbU2V0IHVwIGxvY2FsIE9MU11cblxuICAgIHN1YmdyYXBoIEdldCBvbnRvbG9neSBtZXRhZGF0YVxuICAgIEQoRnJvbSB0aGUgRUJJIE9MUykgXG4gICAgRShGcm9tIHRoZSBPQk8gZm91bmRyeSlcbiAgICBGKEJ5IGNyZWF0aW5nIHlvdXIgb3duIG1ldGFkYXRhKVxuICAgIGVuZFxuXG4gICAgRCAtLi0-QlxuICAgIEUgLS4tPkJcbiAgICBGIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
+[![](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltMb2FkIG9udG9sb2dpZXNdXG4gICAgQiAtLT4gQ1tTZXQgdXAgbG9jYWwgT0xTXVxuXG4gICAgc3ViZ3JhcGggR2V0IG9udG9sb2d5IG1ldGFkYXRhXG4gICAgRChGcm9tIHRoZSBFQkkgT0xTKSBcbiAgICBFKEZyb20gdGhlIE9CTyBmb3VuZHJ5KVxuICAgIEYoQnkgY3JlYXRpbmcgeW91ciBvd24gbWV0YWRhdGEpXG4gICAgZW5kXG5cbiAgICBEIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)](https://mermaid-js.github.io/mermaid-live-editor/#/edit/eyJjb2RlIjoiZ3JhcGggTFJcbiAgICBBW0luc3RhbGwgZGVwZW5kZW5jaWVzXSAtLT4gQltMb2FkIG9udG9sb2dpZXNdXG4gICAgQiAtLT4gQ1tTZXQgdXAgbG9jYWwgT0xTXVxuXG4gICAgc3ViZ3JhcGggR2V0IG9udG9sb2d5IG1ldGFkYXRhXG4gICAgRChGcm9tIHRoZSBFQkkgT0xTKSBcbiAgICBFKEZyb20gdGhlIE9CTyBmb3VuZHJ5KVxuICAgIEYoQnkgY3JlYXRpbmcgeW91ciBvd24gbWV0YWRhdGEpXG4gICAgZW5kXG5cbiAgICBEIC0uLT5CXG5zdHlsZSBEIGZpbGw6I0ZGRkY5OVxuc3R5bGUgRSBmaWxsOiNGRkZGOTlcbnN0eWxlIEYgZmlsbDojRkZGRjk5IiwibWVybWFpZCI6eyJ0aGVtZSI6ImRlZmF1bHQifSwidXBkYXRlRWRpdG9yIjpmYWxzZX0)
 
 > :bulb: **Hint:** It seems here that 'from the EBI OLS' is the only one exporting to 'Load ontologies'. And maybe we can add a and/or between the options (not so sure about this last suggestion) 
 
@@ -111,9 +112,13 @@ Ontology metadata can be downloaded from either the OBO foundry, or the EBI OLS.
 #### 3.1. Creating your own ontology metadata.
 
 > :bulb: **Hint:** not sure about the need of this section ("Creating your own ontology metadata") if we put the required fields and links to metadata specification in the previous paragraph, since it is obvious how to generate your metadata: just follow the specification. 
+
 > I would organize it like: 
+
 > From disk 
+
 > From OLS EBI 
+
 > From OBO Foundry [TODO] 
 
 OLS provides an [example configuration file](https://www.ebi.ac.uk/ols/docs/installation-guide) to load EFO ontology. The mandatory ontology metadata are listed in the table below:
@@ -168,7 +173,7 @@ ontologies:
     ontology_purl: file:///opt/ols/go.owl
 ```
 
-(TODO: how to get config from obo foundry. Can't load)
+#### 3.4 Loading ontologies from OBO Foundry
 
 
 ### Troubleshooting
@@ -188,11 +193,10 @@ In order to fix, change `ENV JAVA_OPTS "-Xmx2g -Xms1g` for `ENV JAVA_OPTS "-Xmx2
 The local OLS provides :
 - API endpoints for retrieving, submitting, updating, and querying ontology data.
 - A user interface for searching and browsing ontology and ontology terms.
-- A automatic ontology update function for retrieving updates in ontologies it includes. (TODO)
+- A automatic ontology update function for retrieving updates in ontologies it includes. (unfortunatelly NOT)
 
-For A complete discription of the service, please check the OLS documentations. (TODO)
+For a complete description of the service, please check the OLS documentations. (TODO)
 
-Also, the docker file needed some modifications in order to accept more than one ontologies. We should make all the files available. Passible as a Fork of the EBISPOT/OLS-docker repo.
 
 ## Authors :
 |Name|Institute|ORCID|Contributions|
